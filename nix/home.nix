@@ -50,7 +50,6 @@ assert unknownBundles == [ ];
     fzf
     fd
     curl
-    opencode
     stdenv.cc
     gnumake
     tree-sitter
