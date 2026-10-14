@@ -4,7 +4,7 @@ return {
     timeout = vim.o.timeoutlen,
     default_mappings = false, -- setting this to false removes all the default mappings
     mappings = {
-      -- i for insert
+      -- Double j to escape
       i = {
         j = {
           j = "<Esc>",
