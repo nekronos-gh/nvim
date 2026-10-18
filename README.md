@@ -50,6 +50,10 @@ bundles are also the packages Nix installs, so remove any bundle you do not
 want before running the installer.
 The `rust` bundle installs `cargo`, `rust-analyzer`, `rustfmt`, and Clippy;
 the `python` and `ccpp` bundles install their language servers and tools too.
+The `typst` bundle adds Tree-sitter highlighting, Tinymist language support and
+formatting, and a live browser preview. Open a `.typ` file and run
+`:TypstPreview` (or press `<leader>tp`); the Nix bundle installs Typst,
+Tinymist, and `websocat`.
 
 To update pinned dependencies later, run `nix flake update` in this directory,
 review the `flake.lock` changes, and rerun `./install`.

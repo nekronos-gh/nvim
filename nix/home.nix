@@ -32,6 +32,12 @@ let
       texlivePackages.latexmk
       texlive.combined.scheme-medium
     ];
+
+    typst = with pkgs; [
+      typst
+      tinymist
+      websocat
+    ];
   };
 
   unknownBundles = builtins.filter (bundle: !(builtins.hasAttr bundle bundlePackages)) enabledBundles;
