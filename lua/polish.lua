@@ -29,3 +29,8 @@ vim.g.clipboard = {
     ["*"] = paste,
   },
 }
+
+-- Disable mouse to force myself into keyboard
+vim.opt.mouse = ""
+-- Diable normal scape
+vim.keymap.set({ "i", "c" }, "<Esc>", "<Nop>")
