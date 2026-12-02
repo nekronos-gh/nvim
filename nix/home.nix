@@ -44,13 +44,8 @@ let
   selectedPackages = lib.concatMap (bundle: bundlePackages.${bundle}) enabledBundles;
   luaBundleManifest =
     "return { " + builtins.concatStringsSep ", " (map builtins.toJSON enabledBundles) + " }\n";
-in
-assert unknownBundles == [ ];
-{
-  home.stateVersion = "26.05";
 
-  home.packages = with pkgs; [
-    neovim
+  nvimTools = with pkgs; [
     git
     ripgrep
     fzf
@@ -75,6 +70,22 @@ assert unknownBundles == [ ];
     markdownlint-cli
     yamllint
   ] ++ selectedPackages;
+
+  # nvim with the tools above on its own PATH only
+  nvim = pkgs.symlinkJoin {
+    name = "neovim-with-tools";
+    paths = [ pkgs.neovim ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      wrapProgram $out/bin/nvim --prefix PATH : ${lib.makeBinPath nvimTools}
+    '';
+  };
+in
+assert unknownBundles == [ ];
+{
+  home.stateVersion = "26.05";
+
+  home.packages = [ nvim ];
 
   xdg.dataFile."nvim/nix-bundles.lua".text = luaBundleManifest;
 
